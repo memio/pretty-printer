@@ -16,11 +16,8 @@ use Memio\PrettyPrinter\TemplateEngine;
 
 class ModelCollectionCodeGenerator implements CodeGenerator
 {
-    private TemplateEngine $templateEngine;
-
-    public function __construct(TemplateEngine $templateEngine)
+    public function __construct(private TemplateEngine $templateEngine)
     {
-        $this->templateEngine = $templateEngine;
     }
 
     public function supports($model): bool
@@ -32,7 +29,7 @@ class ModelCollectionCodeGenerator implements CodeGenerator
         if (!is_object($firstElement)) {
             return false;
         }
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
 
         return 1 === preg_match('/^Memio\\\\Model\\\\/', $fqcn);
     }
@@ -40,7 +37,7 @@ class ModelCollectionCodeGenerator implements CodeGenerator
     public function generateCode($model, array $parameters = []): string
     {
         $firstElement = current($model);
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
         $name = (new FullyQualifiedName($fqcn))->getName();
         $modelName = strtolower(preg_replace('/([a-z])([A-Z])/', '$1_$2', $name)).'_collection';
         $parameters[$modelName] = $model;
