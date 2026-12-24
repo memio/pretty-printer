@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/pretty-printer package.
  *
@@ -13,7 +15,7 @@ namespace Memio\PrettyPrinter;
 
 interface TemplateEngine
 {
-    public function addPath(string $path);
+    public function addPath(string $path): void;
 
     public function render(string $template, array $parameters = []): string;
 }

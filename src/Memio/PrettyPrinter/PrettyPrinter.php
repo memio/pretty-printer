@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/pretty-printer package.
  *
@@ -23,8 +25,8 @@ use Memio\PrettyPrinter\Exception\InvalidArgumentException;
  */
 class PrettyPrinter
 {
-    private $codeGenerators = [];
-    private $templateEngine;
+    private array $codeGenerators = [];
+    private readonly TemplateEngine $templateEngine;
 
     /**
      * @api

@@ -1,5 +1,28 @@
 # CHANGELOG
 
+## 4.0.0-alpha4: PHP 8.2 requirement
+
+Dropped support for PHP <8.2
+
+* upgraded dev tooling to PHP 8.2 rules, phpspec 8
+
+## 4.0.0-alpha3: PHP 8.1 requirement
+
+Dropped support for PHP <8.1
+
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+
+## 4.0.0-alpha2: PHP 8.0 requirement
+
+Dropped support for PHP <8.0
+
+* upgraded dev tooling (PHP CS Fixer 3, PHPStan 2, Rector 2)
+
+## 4.0.0-alpha1: PHP 7.4 requirement
+
+* dropped support for PHP <7.4
+* upgraded memio/model to ^4.0
+
 ## 3.0.1: Dockerised dev environment
 
 * setup Github Actions
