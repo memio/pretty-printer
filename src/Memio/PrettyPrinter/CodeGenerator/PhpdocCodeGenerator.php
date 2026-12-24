@@ -18,7 +18,7 @@ use Memio\PrettyPrinter\TemplateEngine;
 
 class PhpdocCodeGenerator implements CodeGenerator
 {
-    public function __construct(private TemplateEngine $templateEngine)
+    public function __construct(private readonly TemplateEngine $templateEngine)
     {
     }
 

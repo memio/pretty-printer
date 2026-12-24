@@ -26,7 +26,7 @@ use Memio\PrettyPrinter\Exception\InvalidArgumentException;
 class PrettyPrinter
 {
     private array $codeGenerators = [];
-    private TemplateEngine $templateEngine;
+    private readonly TemplateEngine $templateEngine;
 
     /**
      * @api

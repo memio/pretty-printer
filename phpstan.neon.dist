@@ -3,6 +3,6 @@ includes:
 
 parameters:
   level: 0
-  phpVersion: 80000
+  phpVersion: 80100
   paths:
     - src/

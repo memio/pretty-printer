@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 4.0.0-alpha3: PHP 8.1 requirement
+
+Dropped support for PHP <8.1
+
+* upgraded dev tooling to PHP 8.1 rules, and allowed phpspec 8
+
 ## 4.0.0-alpha2: PHP 8.0 requirement
 
 Dropped support for PHP <8.0
