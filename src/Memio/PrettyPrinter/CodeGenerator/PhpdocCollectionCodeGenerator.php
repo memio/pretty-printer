@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/pretty-printer package.
  *
@@ -16,11 +18,8 @@ use Memio\PrettyPrinter\TemplateEngine;
 
 class PhpdocCollectionCodeGenerator implements CodeGenerator
 {
-    private $templateEngine;
-
-    public function __construct(TemplateEngine $templateEngine)
+    public function __construct(private readonly TemplateEngine $templateEngine)
     {
-        $this->templateEngine = $templateEngine;
     }
 
     public function supports($model): bool
@@ -32,7 +31,7 @@ class PhpdocCollectionCodeGenerator implements CodeGenerator
         if (!is_object($firstElement)) {
             return false;
         }
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
 
         return 1 === preg_match('/^Memio\\\\Model\\\\Phpdoc\\\\/', $fqcn);
     }
@@ -40,7 +39,7 @@ class PhpdocCollectionCodeGenerator implements CodeGenerator
     public function generateCode($model, array $parameters = []): string
     {
         $firstElement = current($model);
-        $fqcn = get_class($firstElement);
+        $fqcn = $firstElement::class;
         $name = (new FullyQualifiedName($fqcn))->getName();
         $modelName = strtolower(preg_replace('/([a-z])([A-Z])/', '$1_$2', $name)).'_collection';
         $parameters[$modelName] = $model;

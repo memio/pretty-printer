@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/pretty-printer package.
  *
@@ -18,24 +20,24 @@ use PhpSpec\ObjectBehavior;
 
 class ModelCodeGeneratorSpec extends ObjectBehavior
 {
-    function let(TemplateEngine $templateEngine)
+    function let(TemplateEngine $templateEngine): void
     {
         $this->beConstructedWith($templateEngine);
     }
 
-    function it_is_a_pretty_printer_strategy()
+    function it_is_a_pretty_printer_strategy(): void
     {
         $this->shouldImplement(CodeGenerator::class);
     }
 
-    function it_supports_models()
+    function it_supports_models(): void
     {
         $argument = new Argument('bool', 'isObject');
 
         $this->supports($argument, [])->shouldBe(true);
     }
 
-    function it_generates_code_using_root_templates(TemplateEngine $templateEngine)
+    function it_generates_code_using_root_templates(TemplateEngine $templateEngine): void
     {
         $argument = new Argument('string', 'filename');
 

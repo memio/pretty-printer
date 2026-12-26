@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 /*
  * This file is part of the memio/pretty-printer package.
  *
@@ -18,17 +20,17 @@ use PhpSpec\ObjectBehavior;
 
 class PhpdocCollectionCodeGeneratorSpec extends ObjectBehavior
 {
-    function let(TemplateEngine $templateEngine)
+    function let(TemplateEngine $templateEngine): void
     {
         $this->beConstructedWith($templateEngine);
     }
 
-    function it_is_a_pretty_printer_strategy()
+    function it_is_a_pretty_printer_strategy(): void
     {
         $this->shouldImplement(CodeGenerator::class);
     }
 
-    function it_supports_array_of_phpdocs()
+    function it_supports_array_of_phpdocs(): void
     {
         $parameterTag = new ParameterTag('string', 'filename');
         $parameterTags = [$parameterTag];
@@ -37,8 +39,8 @@ class PhpdocCollectionCodeGeneratorSpec extends ObjectBehavior
     }
 
     function it_generates_code_using_collection_templates(
-        TemplateEngine $templateEngine
-    ) {
+        TemplateEngine $templateEngine,
+    ): void {
         $parameterTag = new ParameterTag('string', 'filename');
         $parameterTags = [$parameterTag];
 
