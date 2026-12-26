@@ -17,7 +17,7 @@
         "Memio\\PrettyPrinter\\": "src/Memio/PrettyPrinter"
     }},
     "require": {
-        "memio/model": "^4.0@alpha",
+        "memio/model": "^4.0",
         "php": "^8.0"
     },
     "require-dev": {
