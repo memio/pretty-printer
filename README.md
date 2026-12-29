@@ -14,7 +14,7 @@ console output or displayed in a web page. Possibilities are endless!
 
 Install it using [Composer](https://getcomposer.org/download):
 
-    composer require memio/pretty-printer:^4.2
+    composer require memio/pretty-printer:^4.3
 
 ## Want to know more?
 
