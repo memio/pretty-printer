@@ -1,5 +1,11 @@
 # CHANGELOG
 
+## 4.4.0: PHP 8.4 requirement
+
+Dropped support for PHP <8.4
+
+* upgraded dev tooling to PHP 8.4 rules
+
 ## 4.3.0: PHP 8.3 requirement
 
 Dropped support for PHP <8.3
