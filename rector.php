@@ -27,6 +27,6 @@ return RectorConfig::configure()
             __DIR__.'/spec',
         ],
     ])
-    ->withPhpSets(php83: true)
+    ->withPhpSets(php84: true)
     ->withRules([
     ]);

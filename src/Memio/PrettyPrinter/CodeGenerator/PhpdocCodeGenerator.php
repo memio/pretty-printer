@@ -35,7 +35,7 @@ class PhpdocCodeGenerator implements CodeGenerator
     public function generateCode($model, array $parameters = []): string
     {
         $fqcn = $model::class;
-        $name = (new FullyQualifiedName($fqcn))->getName();
+        $name = new FullyQualifiedName($fqcn)->getName();
         $modelName = strtolower(preg_replace('/([a-z])([A-Z])/', '$1_$2', $name));
         $parameters[$modelName] = $model;
 

@@ -40,7 +40,7 @@ class ModelCollectionCodeGenerator implements CodeGenerator
     {
         $firstElement = current($model);
         $fqcn = $firstElement::class;
-        $name = (new FullyQualifiedName($fqcn))->getName();
+        $name = new FullyQualifiedName($fqcn)->getName();
         $modelName = strtolower(preg_replace('/([a-z])([A-Z])/', '$1_$2', $name)).'_collection';
         $parameters[$modelName] = $model;
 
